@@ -189,7 +189,7 @@ local function CreateUnifyRow(
     local checkbox =
         ns.UIHelpers:CreateCheckbox(
             frame,
-            L["Use this skin in all Forever addons"],
+            L["Use this skin in all Profession Toolkit addons"],
             L["STYLE_UNIFY_NOTE"],
             function(checked)
 

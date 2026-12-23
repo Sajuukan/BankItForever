@@ -1,1 +1,1 @@
-Skins now come from **Skin-it Forever**, the new name of the Forever Skins library, which the CurseForge app installs for you. Your skin choice carries over. Forever Categories is now its own project, also installed for you by the CurseForge app.
+Beta. The Style page checkbox now reads "Use this skin in all Profession Toolkit addons" (it said "all Forever addons"). Your setting is unchanged.
