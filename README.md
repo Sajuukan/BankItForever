@@ -1,0 +1,44 @@
+# Bank-it Forever (v2.4.1)
+
+Moves profession materials between your bags (including the reagent bag, bag 5) and your **bank** or **guild bank** with one click.
+
+## Install
+The CurseForge app installs everything for you. By hand: copy `BankItForever` into `World of Warcraft\_forever_\Interface\AddOns\`, together with **Forever Categories** (`ForeverCategories`, the shared sorting library, also used by Mailbox Forever; its own download). **Skin-it Forever** (`SkinItForever`) is optional and adds skins. Restart the game client if a new addon folder doesn't appear in the AddOns list. TOC Interface is `16001` (Forever 1.60.1).
+
+## Use
+Open your bank or guild bank and the panel appears beside it (you can drag it anywhere).
+
+* **Left-click** a button to put matching items from your bags **into** the bank.
+* **Right-click** a button to take matching items **out** to your bags.
+* Each profession has sub-buttons (e.g. Tailoring → Cloth, Bolts, Reagents, All).
+* **All Categories** at the bottom moves everything in every category.
+* **Drop an item** from your bags on a sub-button to always include it there.
+* Hover a button to see how many matching items are in your bags and bank.
+
+Guild bank: works on the tab you're currently viewing. The game's own guild permissions and withdrawal limits still apply. Soulbound items are skipped.
+
+## Options
+**Options > AddOns > Bank-it Forever**: what the addon does, show the panel with the bank, panel scale, reset position, and **Category Order**: Customize... picks Default, A-Z or your own order (drag categories or use their arrows). The order is saved for the whole account.
+**Help & Overrides** (sub-page): shared item overrides and the items you added to buttons; click a row to remove it.
+
+## Slash commands (`/bif` or `/bankit`)
+* `/bif` - show/hide the panel
+* `/bif add <profession> <sub> <item link or ID>` - add an item to a button, e.g. `/bif add tailoring reagents [Salt]`
+* `/bif remove <profession> <sub> <item link or ID>` - remove an item you added
+* `/bif list` - show profession/sub keys
+* `/bif type <item>` - show an item's type and which buttons move it
+* `/bif type <type> <item>` - always treat the item as that type (shared with Mailbox Forever)
+* `/bif type clear <item>` - remove that override
+* `/bif types` - list type keys
+* `/bif options` / `/bif help` - open the settings / Help & Overrides page
+* `/bif stop` - stop a move in progress
+* `/bif scale 0.8` - resize the panel
+* `/bif reset` - reset panel position
+
+## How items are sorted
+Bank-it uses the **ForeverCategories** library (its own addon folder), shared with Mailbox Forever. The library gives every item a material type (Cloth, Ore, Herb...) and, for many items, a finer subtype (Bolt, Hide, Dust...). `Data.lua` maps types and subtypes to Bank-it's buttons; one type can feed several buttons (Elemental feeds every profession's Reagents).
+
+**Overrides are shared.** An override set in either addon changes the item in both. Each addon keeps its own copy, merged at login (newest change wins), so either addon works alone.
+
+## Translating
+All text goes through `Locale.lua`. To add a language, see the instructions at the top of that file.

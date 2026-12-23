@@ -1,0 +1,14 @@
+package-as: BankItForever
+
+manual-changelog:
+  filename: RELEASE_NOTES.md
+  markup-type: markdown
+
+ignore:
+  - RELEASE_NOTES.md
+
+required-dependencies:
+  - forever-categories
+
+optional-dependencies:
+  - skin-it-forever

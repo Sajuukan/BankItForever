@@ -1,0 +1,28 @@
+## Interface: 16001
+## Title: Bank-it Forever
+## Notes: One-click deposit/withdraw of profession materials between your bags (incl. reagent bag) and your bank or guild bank.
+## Author: Sajuukan
+## Version: 2.4.1
+## SavedVariables: BankItForeverDB
+## Dependencies: ForeverCategories
+## OptionalDeps: SkinItForever
+## IconTexture: Interface\AddOns\BankItForever\Media\Icon
+## X-Credits: Developed with the help of Claude AI.
+
+Locale.lua
+Core.lua
+Data.lua
+Categories.lua
+Containers.lua
+Mover.lua
+
+UIHelpers.lua
+UI.lua
+Skin.lua
+SettingsPanel.lua
+CategoryOrder.lua
+HelpPanel.lua
+StylePanel.lua
+OptionsCategory.lua
+BankTab.lua
+Commands.lua
