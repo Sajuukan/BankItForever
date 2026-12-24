@@ -2,7 +2,7 @@
 ## Title: Bank-it Forever
 ## Notes: One-click deposit/withdraw of profession materials between your bags (incl. reagent bag) and your bank or guild bank.
 ## Author: Sajuukan
-## Version: 2.4.2-beta-1
+## Version: 2.4.2
 ## X-Curse-Project-ID: 1840220
 ## SavedVariables: BankItForeverDB
 ## Dependencies: ForeverCategories
