@@ -42,3 +42,15 @@ Bank-it uses the **ForeverCategories** library (its own addon folder), shared wi
 
 ## Translating
 All text goes through `Locale.lua`. To add a language, see the instructions at the top of that file.
+
+## Feedback
+
+Bugs and ideas: [open an issue on GitHub](https://github.com/Sajuukan/BankItForever/issues), or leave a comment on the CurseForge page.
+
+## License and credits
+
+All rights reserved; see [LICENSE](LICENSE). The add-on is free to download and use, and its source is public, but please ask before copying or re-uploading it.
+
+Item and recipe information comes from World of Warcraft (© Blizzard Entertainment), read with the help of [wago.tools](https://wago.tools) and wow-forever-kb.
+
+*Developed by Sajuukan with the help of Claude AI.*
