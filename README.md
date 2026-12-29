@@ -1,4 +1,4 @@
-# Bank-it Forever (v2.4.1)
+# Bank-it Forever
 
 Moves profession materials between your bags (including the reagent bag, bag 5) and your **bank** or **guild bank** with one click.
 
@@ -19,6 +19,7 @@ Guild bank: works on the tab you're currently viewing. The game's own guild perm
 
 ## Options
 **Options > AddOns > Bank-it Forever**: what the addon does, show the panel with the bank, panel scale, reset position, and **Category Order**: Customize... picks Default, A-Z or your own order (drag categories or use their arrows). The order is saved for the whole account.
+**Style** (sub-page): pick a skin (needs Skin-it Forever), or tick "Use this skin in all Profession Toolkit addons" to share one skin across them.
 **Help & Overrides** (sub-page): shared item overrides and the items you added to buttons; click a row to remove it.
 
 ## Slash commands (`/bif` or `/bankit`)
@@ -47,10 +48,22 @@ All text goes through `Locale.lua`. To add a language, see the instructions at t
 
 Bugs and ideas: [open an issue on GitHub](https://github.com/Sajuukan/BankItForever/issues), or leave a comment on the CurseForge page.
 
+## The Profession Toolkit
+
+- [Profession Toolkit Forever](https://github.com/Sajuukan/ProfessionToolkitForever)
+- [Mailbox Forever](https://github.com/Sajuukan/MailboxForever)
+- [Bank-it Forever](https://github.com/Sajuukan/BankItForever)
+- [Skin-it Forever](https://github.com/Sajuukan/SkinItForever)
+- [Forever Categories](https://github.com/Sajuukan/ForeverCategories)
+
+## Releasing
+
+Releases are built and uploaded by GitHub Actions. Set `## Version:` in `BankItForever.toc`, write the notes for this version in `RELEASE_NOTES.md`, commit, then publish a release on GitHub with a new tag that is just the version (for example `1.2.3`). The shared tests run first, and nothing is uploaded if any fail. Betas stay as commits and are not published.
+
 ## License and credits
 
 All rights reserved; see [LICENSE](LICENSE). The add-on is free to download and use, and its source is public, but please ask before copying or re-uploading it.
 
-Item and recipe information comes from World of Warcraft (© Blizzard Entertainment), read with the help of [wago.tools](https://wago.tools) and wow-forever-kb.
+Item and recipe information comes from World of Warcraft (© Blizzard Entertainment), read with the help of [wago.tools](https://wago.tools) and [wow-forever-kb](https://github.com/gBlaku/wow-forever-kb).
 
 *Developed by Sajuukan with the help of Claude AI.*
