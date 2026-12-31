@@ -31,6 +31,7 @@ local HELP_LINES = {
     { "/bif stop",                                         "stop moving items" },
     { "/bif scale <0.5-2>",                                "resize the panel" },
     { "/bif reset",                                        "reset panel position" },
+    { "/bif report",                                       "show the address for reporting a problem" },
 
 }
 
@@ -382,6 +383,10 @@ SlashCmdList.BANKITFOREVER = function(message)
            command == "config" then
 
         ns.ShowSettingsPanel()
+
+    elseif command == "report" then
+
+        ns.ShowReportProblem()
 
     elseif command == "help" and
            rest == "" then

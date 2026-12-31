@@ -252,6 +252,272 @@ local function CreateColumn(
 end
 
 -- ============================================================================
+-- Report A Problem
+-- ============================================================================
+--
+-- A small window holding the GitHub Issues address, selected and ready to
+-- copy (links can't be clicked in game). Typing doesn't change it. Its own
+-- window, not a StaticPopup: writing to Blizzard's popup table taints it.
+--
+-- ============================================================================
+
+local ISSUES_URL =
+    "https://github.com/Sajuukan/BankItForever/issues"
+
+local REPORT_DIALOG_NAME =
+    "BankItForeverReportDialog"
+
+local reportDialog
+
+local function BuildReportDialog()
+
+    local dialog =
+        CreateFrame(
+            "Frame",
+            REPORT_DIALOG_NAME,
+            UIParent,
+            "BackdropTemplate"
+        )
+
+    dialog:SetSize(
+        420,
+        118
+    )
+
+    dialog:SetPoint(
+        "CENTER",
+        UIParent,
+        "CENTER",
+        0,
+        120
+    )
+
+    dialog:SetFrameStrata(
+        "FULLSCREEN_DIALOG"
+    )
+
+    dialog:SetToplevel(
+        true
+    )
+
+    dialog:EnableMouse(
+        true
+    )
+
+    dialog:SetBackdrop({
+        bgFile   = "Interface\\DialogFrame\\UI-DialogBox-Background",
+        edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
+        tile     = true,
+        tileSize = 32,
+        edgeSize = 32,
+        insets   = { left = 11, right = 12, top = 12, bottom = 11 },
+    })
+
+    dialog:Hide()
+
+    table.insert(
+        UISpecialFrames,
+        REPORT_DIALOG_NAME
+    )
+
+    local title =
+        dialog:CreateFontString(
+            nil,
+            "OVERLAY",
+            "GameFontNormal"
+        )
+
+    title:SetPoint(
+        "TOP",
+        dialog,
+        "TOP",
+        0,
+        -18
+    )
+
+    title:SetText(
+        L["Report a problem"]
+    )
+
+    local hint =
+        dialog:CreateFontString(
+            nil,
+            "OVERLAY",
+            "GameFontHighlightSmall"
+        )
+
+    hint:SetPoint(
+        "TOP",
+        title,
+        "BOTTOM",
+        0,
+        -6
+    )
+
+    hint:SetText(
+        L["Press Ctrl+C to copy, then paste it into your browser."]
+    )
+
+    local box =
+        CreateFrame(
+            "EditBox",
+            nil,
+            dialog,
+            "InputBoxTemplate"
+        )
+
+    box:SetSize(
+        360,
+        22
+    )
+
+    box:SetPoint(
+        "TOP",
+        hint,
+        "BOTTOM",
+        0,
+        -10
+    )
+
+    box:SetAutoFocus(
+        false
+    )
+
+    box:SetFontObject(
+        "GameFontHighlightSmall"
+    )
+
+    box:SetScript(
+        "OnTextChanged",
+        function(self, userInput)
+
+            if userInput then
+
+                self:SetText(
+                    ISSUES_URL
+                )
+
+                self:HighlightText()
+
+            end
+
+        end
+    )
+
+    box:SetScript(
+        "OnEditFocusGained",
+        function(self)
+
+            self:HighlightText()
+
+        end
+    )
+
+    box:SetScript(
+        "OnEscapePressed",
+        function()
+
+            dialog:Hide()
+
+        end
+    )
+
+    box:SetScript(
+        "OnEnterPressed",
+        function()
+
+            dialog:Hide()
+
+        end
+    )
+
+    local close =
+        CreateFrame(
+            "Button",
+            nil,
+            dialog,
+            "UIPanelCloseButton"
+        )
+
+    close:SetPoint(
+        "TOPRIGHT",
+        dialog,
+        "TOPRIGHT",
+        -4,
+        -4
+    )
+
+    dialog:SetScript(
+        "OnShow",
+        function()
+
+            box:SetText(
+                ISSUES_URL
+            )
+
+            box:SetCursorPosition(
+                0
+            )
+
+            box:SetFocus()
+
+            box:HighlightText()
+
+        end
+    )
+
+    dialog.box =
+        box
+
+    return dialog
+
+end
+
+function ns.ShowReportProblem()
+
+    reportDialog =
+        reportDialog or
+        BuildReportDialog()
+
+    reportDialog:Show()
+
+end
+
+-- The button at the top right of the Help page, beside the logo.
+local function CreateReportButton(
+    frame
+)
+
+    local button =
+        ns.UIHelpers:CreateButton(
+            frame,
+            130,
+            22,
+            L["Report a problem"]
+        )
+
+    button:SetPoint(
+        "TOPRIGHT",
+        frame,
+        "TOPRIGHT",
+        -12,
+        -9
+    )
+
+    button:SetScript(
+        "OnClick",
+        function()
+
+            ns.ShowReportProblem()
+
+        end
+    )
+
+    return button
+
+end
+
+-- ============================================================================
 -- Build Help Window
 -- ============================================================================
 --
@@ -267,6 +533,10 @@ local function BuildHelpWindow(frame)
         ns.LOGO,
         -20,
         "- " .. L["Help"]
+    )
+
+    CreateReportButton(
+        frame
     )
 
     -- -----------------------------------------------------------------------

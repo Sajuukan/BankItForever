@@ -1,5 +1,10 @@
 # Bank-it Forever Changelog
 
+## 2.4.3-beta-1
+
+- Report a problem: a button at the top right of the Help page (and
+  /bif report) shows the GitHub Issues address, selected and ready to copy.
+
 ## 2.4.2
 
 - The Style page checkbox now reads "Use this skin in all Profession Toolkit
