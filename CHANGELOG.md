@@ -1,19 +1,17 @@
 # Bank-it Forever Changelog
 
-## 2.5.0-beta-1
+## 2.5.0
 
-- Advanced mode (Settings, off by default): clicking a material button
+- **Advanced mode** (Settings, off by default): clicking a material button
   (Cloth, Bolts, Reagents ...) opens a list of the matching items you have,
   instead of moving all of them. Left-click lists what's in your bags (to
   put in), right-click what's in the bank or the guild bank tab you're
   viewing (to take out). Tick the items to move ("All" at the top ticks
   every one) and press Put in / Take out. Nothing is ticked when it opens,
   and it stays open after a move with the counts updated. All Categories
-  and each profession's All button still move everything.
-
-## 2.4.3-beta-1
-
-- Report a problem: a button at the top right of the Help page (and
+  and each profession's All button still move everything. It follows your
+  skin.
+- **Report a problem:** a button at the top right of the Help page (and
   /bif report) shows the GitHub Issues address, selected and ready to copy.
 
 ## 2.4.2

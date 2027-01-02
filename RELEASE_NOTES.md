@@ -1,1 +1,2 @@
-The Style page checkbox now reads "Use this skin in all Profession Toolkit addons" (it said "all Forever addons"). Your setting is unchanged.
+- **Advanced mode** (Settings, off by default): a material button such as Cloth or Bolts opens a list of the matching items you have, so you can tick exactly which to put in (left-click) or take out (right-click), such as Silk Cloth and no other cloth. It works with the guild bank too. All Categories and each profession's All button still move everything.
+- **Report a problem:** a button on the Help page (or /bif report) shows the address to report bugs and ideas.
