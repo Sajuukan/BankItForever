@@ -535,14 +535,12 @@ end
 -- Apply To Window
 -- ============================================================================
 
-function Skin.ApplyToWindow()
+-- The window itself: frame art, title and close button. Shared by the
+-- panel and the advanced-mode item list (Picker.lua).
 
-    local f =
-        ns.MainFrame
-
-    if not f then
-        return
-    end
+local function PaintFrame(
+    f
+)
 
     local skin =
         Skin.current
@@ -593,6 +591,43 @@ function Skin.ApplyToWindow()
     end
 
     PaintTitle(
+        f
+    )
+
+    -- The template's close button (the backup window style has none).
+
+    local close =
+        rawget(f, "CloseButton")
+
+    if type(close) == "table" then
+
+        PlaceClose(
+            f,
+            close
+        )
+
+        SkinItForever:SkinClose(
+            close,
+            skin
+        )
+
+    end
+
+end
+
+function Skin.ApplyToWindow()
+
+    local f =
+        ns.MainFrame
+
+    if not f then
+        return
+    end
+
+    local skin =
+        Skin.current
+
+    PaintFrame(
         f
     )
 
@@ -710,24 +745,51 @@ function Skin.ApplyToWindow()
         addonName
     )
 
-    -- The template's close button (the backup window style has none).
+    Skin.ApplyToPicker()
 
-    local close =
-        rawget(f, "CloseButton")
+end
 
-    if type(close) == "table" then
+-- The advanced-mode item list (Picker.lua), once it's built.
 
-        PlaceClose(
-            f,
-            close
-        )
+function Skin.ApplyToPicker()
 
-        SkinItForever:SkinClose(
-            close,
-            skin
-        )
+    if not Skin.HasLibrary() or
+       not ns.PickerFrame then
+
+        return
 
     end
+
+    local f =
+        ns.PickerFrame()
+
+    if not f then
+        return
+    end
+
+    local skin =
+        Skin.current
+
+    PaintFrame(
+        f
+    )
+
+    PaintText(
+        f.empty,
+        skin and (Color("mutedText") or Color("text")) or {
+            0.5,
+            0.5,
+            0.5,
+            1,
+        }
+    )
+
+    SkinItForever:SkinButton(
+        f.action,
+        skin,
+        "primary",
+        addonName
+    )
 
 end
 

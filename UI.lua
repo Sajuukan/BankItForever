@@ -207,6 +207,22 @@ local function OnClick(
         return
     end
 
+    -- Advanced mode: a material button opens the item list instead
+    -- (Picker.lua). All buttons (button.sub nil) still move everything.
+
+    if ns.db.advancedMode and
+       button.sub and
+       ns.Picker then
+
+        ns.Picker.Open(
+            button,
+            mouse == "RightButton" and "withdraw" or "deposit"
+        )
+
+        return
+
+    end
+
     if mouse == "RightButton" then
 
         ns.StartJob(
@@ -534,6 +550,19 @@ local function Build()
     )
 
     f:Hide()
+
+    -- The item list (advanced mode) goes with the panel.
+
+    f:HookScript(
+        "OnHide",
+        function()
+
+            if ns.Picker then
+                ns.Picker.Hide()
+            end
+
+        end
+    )
 
     -- Esc closes it.
 
@@ -940,7 +969,15 @@ local function RefreshState()
 
 end
 
-ns.OnJobChanged = RefreshState
+ns.OnJobChanged = function()
+
+    RefreshState()
+
+    if ns.Picker then
+        ns.Picker.Refresh()
+    end
+
+end
 
 ns.OnContextChanged = function(context)
 
@@ -959,6 +996,10 @@ ns.OnContextChanged = function(context)
 
         frame:Hide()
 
+    end
+
+    if ns.Picker then
+        ns.Picker.Hide()
     end
 
     RefreshState()
@@ -1014,6 +1055,22 @@ function ns.TogglePanel()
 end
 
 -- Settings checkbox: open the panel with the bank or not.
+
+-- Advanced mode: material buttons open a list to pick items from.
+
+function ns.SetAdvancedMode(on)
+
+    ns.db.advancedMode =
+        on or nil
+
+    if not on and
+       ns.Picker then
+
+        ns.Picker.Hide()
+
+    end
+
+end
 
 function ns.SetShowWithBank(show)
 

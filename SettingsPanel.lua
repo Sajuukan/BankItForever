@@ -46,6 +46,10 @@ function ns.RefreshSettingsPanel()
         not ns.db.hidden
     )
 
+    frame.AdvancedCheckbox:SetChecked(
+        ns.db.advancedMode == true
+    )
+
     frame.ScaleSlider:SetDisplayValue(
         ns.db.scale or 1
     )
@@ -167,6 +171,35 @@ local function CreatePanelOptions(
         checkbox
 
     -- -----------------------------------------------------------------------
+    -- Advanced Mode
+    -- -----------------------------------------------------------------------
+
+    local advanced =
+        ns.UIHelpers:CreateCheckbox(
+            frame,
+            L["Advanced mode: choose which items to move"],
+            L["Clicking a material button (Cloth, Bolts, Reagents ...) opens a list of the matching items you have. Tick the ones to move: left-click to put in, right-click to take out. All Categories and each profession's All button still move everything."],
+            function(checked)
+
+                ns.SetAdvancedMode(
+                    checked
+                )
+
+            end
+        )
+
+    advanced:SetPoint(
+        "TOPLEFT",
+        checkbox,
+        "BOTTOMLEFT",
+        0,
+        -4
+    )
+
+    frame.AdvancedCheckbox =
+        advanced
+
+    -- -----------------------------------------------------------------------
     -- Scale
     -- -----------------------------------------------------------------------
 
@@ -192,7 +225,7 @@ local function CreatePanelOptions(
 
     slider:SetPoint(
         "TOPLEFT",
-        checkbox,
+        advanced,
         "BOTTOMLEFT",
         4,
         -28

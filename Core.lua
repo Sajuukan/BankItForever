@@ -16,7 +16,7 @@
 local addonName, ns = ...
 local L = ns.L
 
-ns.VERSION = "2.4.3-beta-1"
+ns.VERSION = "2.5.0-beta-1"
 
 -- Addon logo (Media folder): see UIHelpers:CreateLogoHeader.
 ns.LOGO = {

@@ -19,6 +19,7 @@ Guild bank: works on the tab you're currently viewing. The game's own guild perm
 
 ## Options
 **Options > AddOns > Bank-it Forever**: what the addon does, show the panel with the bank, panel scale, reset position, and **Category Order**: Customize... picks Default, A-Z or your own order (drag categories or use their arrows). The order is saved for the whole account.
+**Advanced mode** (Settings, off by default): a material button opens a list of the matching items you have, so you can tick which ones to put in (left-click) or take out (right-click). All Categories and each profession's All button still move everything.
 **Style** (sub-page): pick a skin (needs Skin-it Forever), or tick "Use this skin in all Profession Toolkit addons" to share one skin across them.
 **Help & Overrides** (sub-page): shared item overrides and the items you added to buttons; click a row to remove it.
 
